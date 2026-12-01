@@ -34,7 +34,9 @@ class HScript extends Iris
 		}
 		
 		Iris.fatal = (x, ?pos) -> {
-			trace('fatalerr');
+			PlayState.instance?.addTextToDebug('[${pos.fileName}]: ${pos.lineNumber} -> $x', FlxColor.RED);
+
+			Iris.logLevel(NONE, x, pos);
 		}
 		
 		Iris.error = (x, ?pos) -> {
