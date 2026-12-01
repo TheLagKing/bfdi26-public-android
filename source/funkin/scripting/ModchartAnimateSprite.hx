@@ -9,8 +9,13 @@ class ModchartAnimateSprite extends FlxAnimate
 	public function new(?x:Float = 0, ?y:Float = 0, ?path:String, ?settings:FlxAnimate.Settings)
 	{
 		super(x, y, null, settings);
-		if (path != null) Paths.loadAnimateAtlas(this, path);
 		antialiasing = ClientPrefs.data.antialiasing;
+
+		if (path != null)
+		{
+			try Paths.loadAnimateAtlas(this, path)
+			catch(e:Dynamic) trace('Could not load atlas "$path": $e');
+		}
 	}
 
 	public function addAnim(name:String, symbol:String, fps:Float = 24, loop:Bool = false, ?indices:Array<Int>, matX:Float = 0, matY:Float = 0)
