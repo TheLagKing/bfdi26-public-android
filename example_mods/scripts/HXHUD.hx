@@ -49,8 +49,15 @@ function onCreate ()
     for (i in 0...4) ClientPrefs.data.comboOffset[i] = 0;
 }
 
+var scoreLerp;
+
 function onUpdate() 
 {
+	scoreLerp = FlxMath.lerp(scoreLerp, PlayState.instance.songScore, 0.1);
+
+	if (PlayState.SONG.song.toLowerCase() != 'newfoundland') PlayState.instance.scoreTxt.text = 'Score: ' + Std.parseInt(scoreLerp);
+	else PlayState.instance.scoreTxt.text = Std.parseInt(scoreLerp);
+	
 	if (PlayState.SONG.song.toLowerCase() != 'newfoundland') comboGroup.cameras = [camGame];
 
     for (i in 0...list.length)
@@ -61,16 +68,6 @@ function onUpdate()
 			comboGroup.y = list[i][2];
         }
 	}
-}
-
-var scoreLerp;
-
-function onUpdatePost(elapsed:Float)
-{
-    scoreLerp = FlxMath.lerp(scoreLerp, PlayState.instance.songScore, 0.1);
-
-	if (PlayState.SONG.song.toLowerCase() != 'newfoundland') PlayState.instance.scoreTxt.text = 'Score: ' + Std.parseInt(scoreLerp);
-	else PlayState.instance.scoreTxt.text = Std.parseInt(scoreLerp);
 }
 
 function onStartCountdown() 
