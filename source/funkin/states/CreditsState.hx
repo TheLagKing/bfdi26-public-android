@@ -59,7 +59,7 @@ class CreditsState extends MusicBeatState
 		["Composer", "https://x.com/EmperorKhanz"],
 		["Composer", "https://x.com/nerdemoji2763"],
 		["Composer, Chromatics", "https://youtube.com/@pt_award"],
-		["Chromatics, Voice Actor", "BigAndRotund"],
+		["Chromatics, Voice Actor", "https://x.com/BigAndRotund"],
 		["Guest Composor on Invitational Dearest Mix", "https://x.com/sp0reshroom"],
 		["Legacy Composer", "https://x.com/phynsiclemusic"],
 		["Giant Pink\nEvil Leafy...", "https://x.com/CursedPlagueDoc"],
@@ -97,22 +97,25 @@ class CreditsState extends MusicBeatState
 		coolwiggle.waveFrequency = 2;
 		coolwiggle.waveSpeed = 1.5;
 		
-		scrollBar = new FlxSprite().generateGraphic(250,25);
+		scrollBar = new FlxSprite().generateGraphic(250,28);
 		scrollBar.screenCenter();
 		scrollBar.x -= 235;
-		scrollBar.y = FlxG.height - 15;
+		scrollBar.y = 692;
 		add(scrollBar);
 		scrollBar.scrollFactor.set();
 		scrollBar.color = 0xFF686868;
 		
 		var path = 'menus/credits/VERTICAL CREDITS ';
-		for (i in 1...FileSystem.readDirectory(path + 'INDIVIDUAL').length + 1)
+		var n:Int = 1;
+		while (Paths.fileExists('images/' + path + 'INDIVIDUAL/split-' + n + '.png', IMAGE))
 		{
-		    var members = new FlxSprite().loadImage(path + 'INDIVIDUAL/split-' + i);
-		    members.x = 161 * (i - 1);
+		    var members = new FlxSprite().loadImage(path + 'INDIVIDUAL/split-' + n);
+		    members.x = 161 * (n - 1);
 	        members.y = 78 * 1;
 	        add(members);
+			n++;
 	    }
+		count = n - 1;
 
 		var title = new FlxSprite().loadImage(path + 'TITLE');
 		title.x = FlxG.width / 2 - title.width / 2;
@@ -188,9 +191,10 @@ class CreditsState extends MusicBeatState
 			if (usingMouse && FlxG.mouse.deltaViewX != 0) scrollX += FlxG.mouse.deltaViewX * 4.1;
 		}
 			
-		scrollX = Math.max(0, Math.min(scrollX, (usingMouse ? 1600 : 5000)));
-
-		scrollBar.x = FlxMath.lerp(scrollBar.x, scrollX/3.36, 0.10);
+		var maxScroll:Float = Math.max(1, 161 * count - FlxG.width);
+		scrollX = Math.max(0, Math.min(scrollX, maxScroll));
+		
+		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 0.10);
 		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 0.07);
 
 		//amount += elapsed * 20;
