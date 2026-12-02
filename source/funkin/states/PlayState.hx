@@ -405,6 +405,11 @@ class PlayState extends MusicBeatState
 			FUCKMYLIFE = true;
 		}
 
+		if (PlayState.SONG.song.toLowerCase() == "oneshot-pico")
+		{
+			PlayState.introCutscene = true;
+		}
+
 		#if DISCORD_ALLOWED
 		// String that contains the mode defined here so it isn't necessary to call changePresence for each mode
 		storyDifficultyText = Difficulty.getString();
@@ -724,11 +729,6 @@ class PlayState extends MusicBeatState
 			}
 		}
 		#end
-
-		if (PlayState.SONG.song.toLowerCase() == "oneshot-pico")
-		{
-			PlayState.introCutscene = true;
-		}
 
 		startCallback();
 		RecalculateRating();
