@@ -243,7 +243,7 @@ class FreeplayState extends MusicBeatState
 		end.antialiasing = ClientPrefs.data.antialiasing;
 		
 		outline = new FlxSprite(imgs.members[0].x, imgs.members[0].y).loadImage('menus/freeplay/thumbnails/kms');
-		outline.setGraphicSize(Std.int(outline.width * 0.1705));
+		outline.setGraphicSize(Std.int(outline.width * 0.17));
 		outline.updateHitbox();
 		outline.antialiasing = true;
 		outline.shader = outShader;
@@ -389,8 +389,8 @@ class FreeplayState extends MusicBeatState
 	    var justTouched:Bool = false;
 	
 	    #if mobile
-              for (touch in FlxG.touches.list)
-	             if (touch.justPressed) justTouched = true;
+            for (touch in FlxG.touches.list)
+	            if (touch.justPressed) justTouched = true;
 		#end
 
 		itime += elapsed * 1.3;
@@ -770,7 +770,7 @@ class SelectedThumb extends MusicBeatSubstate
 		
 		var concerned = songName == 'aldi' || songName == 'idfb-2_-bozobrain';
 		var path = (concerned ? 'menus/freeplay/DB/DB-ALDI' : 'menus/freeplay/DB/DB$bubbleAnim');
-		bubble = new ModchartSprite(#if mobile 920 #else 960 #end,450).loadFrames(path);
+		bubble = new ModchartSprite(960,450).loadFrames(path);
 		bubble.addAnimByPrefix('idle', 'idle');
 		bubble.addAnimByPrefix('talk', 'talk');
 		bubble.playAnim('idle');
@@ -811,7 +811,7 @@ class SelectedThumb extends MusicBeatSubstate
 		typer = new FlxTextTyper();
 		add(typer);
 
-		text2 = new FlxText(#if mobile 363.5 #else 403.5 #end, 570, Std.int(box.width - 28), "");
+		text2 = new FlxText(403.5, 570, Std.int(box.width - 28), "");
 		text2.setFormat(Paths.font("Shag-Lounge.otf"), 26, ClientPrefs.data.lightMode ? FlxColor.BLACK : FlxColor.WHITE, LEFT); //, FlxTextBorderStyle.OUTLINE, ClientPrefs.data.lightMode ? FlxColor.BLACK : FlxColor.WHITE
 		text2.alpha = 0;
 		text2.updateHitbox();
@@ -1170,8 +1170,8 @@ class SelectedThumb extends MusicBeatSubstate
 	    var justTouched:Bool = false;
 	
 		#if mobile
-                for (touch in FlxG.touches.list)
-	                if (touch.justPressed) justTouched = true;
+            for (touch in FlxG.touches.list)
+	            if (touch.justPressed) justTouched = true;
 		#end
         super.update(elapsed);
 
@@ -1185,8 +1185,8 @@ class SelectedThumb extends MusicBeatSubstate
 		}
 		else if (canAnswer)
 		{
-			if (controls.UI_LEFT_P || controls.UI_RIGHT_P #if mobile || virtualPad.buttonLeft.justPressed || virtualPad.buttonRight.justPressed #end) change(controls.UI_LEFT_P #if mobile || virtualPad.buttonLeft.justPressed #end ? -1 : 1);
-			if (controls.ACCEPT #if mobile || virtualPad.buttonA.justPressed #end)
+			if (controls.UI_LEFT_P || controls.UI_RIGHT_P) change(controls.UI_LEFT_P ? -1 : 1);
+			if (controls.ACCEPT)
 			{
 				canAnswer = false;
 
