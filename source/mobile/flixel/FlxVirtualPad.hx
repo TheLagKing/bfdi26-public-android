@@ -30,6 +30,7 @@ enum FlxActionMode
 {
 	A;
 	B;
+	THUMBNAIL;
 	FREEPLAY;
 	CREDIT;
 	X;
