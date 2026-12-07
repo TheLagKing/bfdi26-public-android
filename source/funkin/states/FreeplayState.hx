@@ -1052,7 +1052,7 @@ class SelectedThumb extends MusicBeatSubstate
         #if mobile
         controls.isInSubstate = true;
 		if (canCycle || songUnlockable) addVirtualPad(NONE, B_T);
-		else addVirtualPad(NONE, B);
+		else addVirtualPad(NONE, THUMBNAIL);
 		#end
 	}
 	
