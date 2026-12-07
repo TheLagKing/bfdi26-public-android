@@ -1,78 +1,78 @@
 {
 	"animations": [
 		{
-			"loop": false,
 			"offsets": [
 				0,
 				0
 			],
+			"loop": false,
+			"fps": 24,
 			"anim": "idle",
-			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/idle",
-			"indices": []
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/idle"
 		},
 		{
-			"loop": false,
 			"offsets": [
-				64,
-				34
+				5,
+				-1
 			],
+			"loop": false,
+			"fps": 24,
 			"anim": "singLEFT",
-			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/left",
-			"indices": []
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/left"
 		},
 		{
-			"loop": false,
-			"offsets": [
-				2,
-				-17
-			],
-			"anim": "singDOWN",
-			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/down",
-			"indices": []
-		},
-		{
-			"loop": false,
 			"offsets": [
 				0,
-				25
+				0
 			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/down"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
 			"anim": "singUP",
-			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/up",
-			"indices": []
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/up"
 		},
 		{
-			"loop": false,
 			"offsets": [
-				-37,
-				9
+				-30,
+				0
 			],
+			"loop": false,
+			"fps": 24,
 			"anim": "singRIGHT",
-			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/right",
-			"indices": []
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/right"
 		},
 		{
-			"loop": false,
 			"offsets": [
-				4,
-				9
+				0,
+				0
 			],
-			"anim": "miss",
+			"loop": false,
 			"fps": 24,
-			"name": "SIDEVIEW POSES/TOPHAT/miss",
-			"indices": []
+			"anim": "miss",
+			"indices": [],
+			"name": "SIDEVIEW POSES/TOPHAT/miss"
 		}
 	],
 	"vocals_file": "",
 	"no_antialiasing": false,
 	"image": "characters/underway/tophat2",
 	"position": [
-		-660,
-		375
+		-440,
+		560
 	],
 	"healthicon": "thnsp",
 	"vslice_sustains": true,
@@ -83,8 +83,8 @@
 		51
 	],
 	"camera_position": [
-		-400,
-		200
+		0,
+		0
 	],
 	"sing_duration": 4,
 	"scale": 1,
