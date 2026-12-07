@@ -3,8 +3,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				0,
-				0
+				135,
+				146
 			],
 			"anim": "idle",
 			"fps": 24,
@@ -13,8 +13,8 @@
 		},
 		{
 			"offsets": [
-				88,
-				12
+				138,
+				150
 			],
 			"loop": false,
 			"fps": 24,
@@ -24,8 +24,8 @@
 		},
 		{
 			"offsets": [
-				-30,
-				5
+				130,
+				147
 			],
 			"loop": false,
 			"fps": 24,
@@ -35,8 +35,8 @@
 		},
 		{
 			"offsets": [
-				-27,
-				143
+				143,
+				183
 			],
 			"loop": false,
 			"fps": 24,
@@ -46,8 +46,8 @@
 		},
 		{
 			"offsets": [
-				5,
-				-35
+				165,
+				149
 			],
 			"loop": false,
 			"fps": 24,
@@ -57,8 +57,8 @@
 		},
 		{
 			"offsets": [
-				14,
-				-38
+				204,
+				149
 			],
 			"loop": false,
 			"fps": 24,
@@ -68,8 +68,8 @@
 		},
 		{
 			"offsets": [
-				-27,
-				106
+				213,
+				160
 			],
 			"loop": false,
 			"fps": 24,
@@ -79,8 +79,8 @@
 		},
 		{
 			"offsets": [
-				59,
-				11
+				229,
+				161
 			],
 			"loop": false,
 			"fps": 24,
@@ -90,8 +90,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				7
+				100,
+				157
 			],
 			"loop": false,
 			"fps": 24,
@@ -101,8 +101,8 @@
 		},
 		{
 			"offsets": [
-				17,
-				-7
+				97,
+				153
 			],
 			"loop": false,
 			"fps": 24,
@@ -113,8 +113,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				116,
-				137
+				136,
+				147
 			],
 			"anim": "talking",
 			"fps": 24,
@@ -124,13 +124,12 @@
 	],
 	"vocals_file": "",
 	"no_antialiasing": false,
-	"image": "characters/euthanized/red golfball sprites",
+	"image": "characters/euthanized/red golfball,characters/euthanized/Karla-talk",
 	"position": [
 		0,
 		360
 	],
 	"healthicon": "karla",
-	"vslice_sustains": false,
 	"flip_x": false,
 	"healthbar_colors": [
 		139,
@@ -138,8 +137,8 @@
 		57
 	],
 	"camera_position": [
-		280,
-		260
+		20,
+		-150
 	],
 	"sing_duration": 4,
 	"scale": 1,
