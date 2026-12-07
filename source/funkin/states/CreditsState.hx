@@ -76,6 +76,7 @@ class CreditsState extends MusicBeatState
     ];
 
 	var curSelected:Int = -1;
+	var count:Float = 0;
     var frame:CreditFrame;
 	var hitbox:FlxObject;
 
