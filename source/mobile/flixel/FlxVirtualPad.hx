@@ -141,6 +141,8 @@ class FlxVirtualPad extends FlxMobileInputManager
 				add(buttonA = createButton(FlxG.width - 132, FlxG.height - 135, 'a', 0xFF0000));
 			case B:
 				add(buttonB = createButton(FlxG.width - 132, FlxG.height - 135, 'b', 0xFFCB00));
+			case THUMBNAIL:
+				add(buttonB = createButton(FlxG.width - 132, FlxG.height - 260, 'b', 0xFFCB00));
 			case FREEPLAY:
 				add(buttonB = createButton(0, FlxG.height - 135, 'b', 0xFFCB00));
 			case CREDIT:
@@ -151,8 +153,8 @@ class FlxVirtualPad extends FlxMobileInputManager
 				add(buttonB = createButton(FlxG.width - 258, FlxG.height - 135, 'b', 0xFFCB00));
 				add(buttonA = createButton(FlxG.width - 132, FlxG.height - 135, 'a', 0xFF0000));
 			case B_T:
-				add(buttonT = createButton(FlxG.width - 132, FlxG.height - 260, 't', 0x2ECC71));
-				add(buttonB = createButton(FlxG.width - 132, FlxG.height - 135, 'b', 0xFFCB00));
+				add(buttonT = createButton(FlxG.width - 132, FlxG.height - 395, 't', 0x2ECC71));
+				add(buttonB = createButton(FlxG.width - 132, FlxG.height - 260, 'b', 0xFFCB00));
 			case A_B_C:
 				add(buttonC = createButton(FlxG.width - 384, FlxG.height - 135, 'c', 0x44FF00));
 				add(buttonB = createButton(FlxG.width - 258, FlxG.height - 135, 'b', 0xFFCB00));
