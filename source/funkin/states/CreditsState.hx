@@ -7,7 +7,7 @@ import funkin.shaders.WiggleEffect.WiggleEffectType;
 class CreditsState extends MusicBeatState
 {
 	var coolwiggle:WiggleEffect;
-	var bg:FlxSprite;
+	var title:FlxSprite;
 	
 	var scrollX:Float = 0;
 	var scrollBar:Null<FlxSprite> = null;
@@ -78,7 +78,6 @@ class CreditsState extends MusicBeatState
 	var curSelected:Int = -1;
 	var count:Float = 0;
     var frame:CreditFrame;
-	var hitbox:FlxObject;
 
 	override function create()
 	{
@@ -99,8 +98,7 @@ class CreditsState extends MusicBeatState
 		coolwiggle.waveSpeed = 1.5;
 		
 		scrollBar = new FlxSprite().generateGraphic(250,28);
-		scrollBar.screenCenter();
-		scrollBar.x -= 235;
+		scrollBar.x = 0;
 		scrollBar.y = 692;
 		add(scrollBar);
 		scrollBar.scrollFactor.set();
@@ -118,10 +116,10 @@ class CreditsState extends MusicBeatState
 	    }
 		count = n - 1;
 
-		var title = new FlxSprite().loadImage(path + 'TITLE');
+		title = new FlxSprite().loadImage(path + 'TITLE');
 		title.x = FlxG.width / 2 - title.width / 2;
 		title.scrollFactor.set();
-		title.shader = coolwiggle.shader;
+		///title.shader = coolwiggle.shader;
 		add(title);
 
 		credits = new FlxTypedGroup<FlxObject>();
@@ -132,9 +130,6 @@ class CreditsState extends MusicBeatState
             var hitbox = new FlxObject((161 * i) + (161 - 156) / 2, 167, 156, 97);
             credits.add(hitbox);
         }
-
-		hitbox = new FlxObject(3, 82, 320, 600);
-        add(hitbox);
 
 		FlxG.sound.playMusic(Paths.music('Creditstheme'));
 		FlxG.sound.music.volume = 0.8;
@@ -147,7 +142,7 @@ class CreditsState extends MusicBeatState
 		super.create();
 
 		#if mobile
-		addVirtualPad(NONE, B);
+		addVirtualPad(NONE, CREDIT);
 		virtualPad.alpha = 0.3;
 		#end	
 
@@ -157,18 +152,20 @@ class CreditsState extends MusicBeatState
 	var stop:Bool = false;
 	var allowedToUseMouse:Bool = false;
 	var usingMouse:Bool = false;
-	//var amount:Float = 0.0;
+	var amount:Float = 0.0;
 	override function update(elapsed:Float)
 	{	
 		var justTouched:Bool = false;
 
 		#if mobile
-                for (touch in FlxG.touches.list)
-	                if (touch.justPressed)
-		                justTouched = true;
+            for (touch in FlxG.touches.list)
+	            if (touch.justPressed)
+		            justTouched = true;
 		#end
 
 		super.update(elapsed);
+
+		var maxScroll:Float = Math.max(1, 161 * count - FlxG.width);
 		
 		if (FlxG.mouse.wheel != 0) 
 		{
@@ -189,18 +186,17 @@ class CreditsState extends MusicBeatState
 				usingMouse = false;
 				allowedToUseMouse = false;
 			}
-			if (usingMouse && FlxG.mouse.deltaViewX != 0) scrollX += FlxG.mouse.deltaViewX * 4.1;
+			if (usingMouse && FlxG.mouse.deltaViewX != 0) scrollX += FlxG.mouse.deltaViewX * (maxScroll / (FlxG.width - scrollBar.width));
 		}
 			
-		var maxScroll:Float = Math.max(1, 161 * count - FlxG.width);
 		scrollX = Math.max(0, Math.min(scrollX, maxScroll));
 		
 		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 0.10);
 		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 0.07);
 
-		//amount += elapsed * 20;
-		//if (amount >= 360) amount = 0;
-		//bg.color = FlxColor.fromHSL(amount, 1, 0.5, 1);
+		amount += elapsed * 20;
+		if (amount >= 360) amount = 0;
+		title.color = FlxColor.fromHSL(amount, 1, 0.5, 1);
 
 		if (controls.BACK && !stop) goodbye();
 		coolwiggle.update(elapsed);
@@ -228,8 +224,6 @@ class CreditsState extends MusicBeatState
             curSelected = -1;
             if (frame.visible) frame.visible = false;
         }
-
-		frame.over = (mouseOverlap(hitbox) ? true : false);
     }
 
 	function goodbye() 
@@ -274,7 +268,6 @@ class CreditFrame extends FlxSpriteGroup
 {
     public var frameSprite:FlxSprite;
     public var text:FlxText;
-	public var over:Bool = false;
 	
     public function new() 
 	{
@@ -284,26 +277,26 @@ class CreditFrame extends FlxSpriteGroup
         frameSprite.alpha = 0.5;
         add(frameSprite);
 
-        text = new FlxText(0, 0, 325, "p", 28);
+        text = new FlxText(0, 0, 156, "p", 28);
         text.setFormat(Paths.font('YouTubeSansRegular.otf'), 28);
+        text.wordWrap = true;
         text.bold = true;
         add(text);
 
-        frameSprite.scale.set(text.frameWidth+2, text.height+2);
+        frameSprite.scale.set(text.fieldWidth, text.height + 2);
         frameSprite.updateHitbox();
     }
 
     public function setText(t:String = '') 
 	{
         text.text = t;
-        frameSprite.scale.set(text.frameWidth-10, text.height+2);
-		//frameSprite.setGraphicSize((text.textField.textWidth) + 2, (text.textField.textHeight) + 2);
+        frameSprite.scale.set(text.fieldWidth, text.height + 2);
         frameSprite.updateHitbox();
     }
 
     override function update(elapsed:Float) 
 	{
-        this.setPosition(FlxG.mouse.getScreenPosition().x + (over ? 20 : -frameSprite.width), FlxG.mouse.getScreenPosition().y);
+        this.setPosition(FlxG.mouse.x, FlxG.mouse.y + 20);
 
 		super.update(elapsed);
     }
