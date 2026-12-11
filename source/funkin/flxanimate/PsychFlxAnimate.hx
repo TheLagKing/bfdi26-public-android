@@ -64,8 +64,7 @@ class PsychFlxAnimate extends OriginalFlxAnimate
 		anim._loadAtlas(animJson);
 		if (!isXml) frames = FlxAnimateFrames.fromSpriteMap(cast myData, img);
 		else frames = FlxAnimateFrames.fromSparrow(cast myData, img);
-		if (anim.curInstance != null && anim.curInstance.symbol != null)
-			origin = anim.curInstance.symbol.transformationPoint;
+		origin = anim.curInstance.symbol.transformationPoint;
 	}
 	
 	override function draw()
