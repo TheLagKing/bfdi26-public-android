@@ -31,7 +31,7 @@ class ChangelogSubstate extends MusicBeatSubstate
 
 		var changelogSpr = new FlxSprite().loadImage('menus/freeplay/changelog/changelog text');
 		changelogSpr.setScale(0.95, 0.95);
-		changelogSpr.x = (FlxG.width - changelogSpr.width) - 50;
+		changelogSpr.x = (FlxG.width - changelogSpr.width);
 		add(changelogSpr);		
 
 		var fourndb = new FlxSprite().loadFrames('menus/freeplay/changelog/blue baby and bubs cute');
@@ -39,10 +39,11 @@ class ChangelogSubstate extends MusicBeatSubstate
 		fourndb.setScale(0.9, 0.9);
 		fourndb.x = FlxG.width - fourndb.width - 75;
 		fourndb.screenCenter(Y);
-		fourndb.y += 75;
+		fourndb.y += 220;
 
-		var changelogText = new FlxText(0, 100, 0, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
+		var changelogText = new FlxText(0, 50, fourndb.width * 0.7, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
 		changelogText.font = Paths.font('flashing.ttf');
+		changelogText.wordWrap = true
 		add(changelogText);
 
 		var two = new FlxText(0, 0, 0, '(Press ENTER for the full list!)', 20);
@@ -53,7 +54,7 @@ class ChangelogSubstate extends MusicBeatSubstate
 		add(two);
 
 		fourndb.x = FlxG.width;
-		FlxTween.tween(fourndb, {x: FlxG.width - fourndb.width}, 0.8, {ease: FlxEase.cubeOut});
+		FlxTween.tween(fourndb, {x: FlxG.width - fourndb.width + 50}, 0.8, {ease: FlxEase.cubeOut});
 		FlxTween.tween(two, {alpha: 0.6}, 1.6, {type: FlxTweenType.PINGPONG});
 		
 		add(fourndb);
@@ -68,7 +69,7 @@ class ChangelogSubstate extends MusicBeatSubstate
 	{
 		super.update(elapsed);
 
-		if (controls.BACK #if mobile || virtualPad.buttonB.pressed #end)
+		if (controls.BACK)
 		{
 			#if mobile
 		    removeVirtualPad();
@@ -81,7 +82,7 @@ class ChangelogSubstate extends MusicBeatSubstate
 			FlxG.sound.play(Paths.sound('spaceunpause'));
 		}
 
-		if (controls.ACCEPT #if mobile || virtualPad.buttonA.pressed #end) 
+		if (controls.ACCEPT) 
 		{
 			var content = "BFDI26 v1.9 CHANGELOG
 			\n MAIN CHANGES:\n- 3 BRAND NEW SONGS!\n- FUNNY FELLOW V3!\n- TIME DARNELL MIX!\n- RIGHT FINGER!\n- ADDED VRAM AND STREAMED MUSIC!\n- NEW CREDITS MENU!
